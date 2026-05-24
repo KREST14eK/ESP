@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор электростанций</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Выбор электростанции</h1>
+
+<label>Выбери регион:</label>
+<select id="region">
+    <option value="usa">США</option>
+    <option value="russia">Россия</option>
+    <option value="europe">Европа</option>
+    <option value="asia">Азия</option>
+    <option value="africa">Африка</option>
+    <option value="south_america">Южная Америка</option>
+    <option value="north_america">Северная Америка</option>
+    <option value="australia">Австралия</option>
+</select>
+
+<button onclick="calculate()">Рассчитать</button>
+
+<h2 id="result"></h2>
+
+<script src="script.js"></script>
+
+</body>
+</html>
