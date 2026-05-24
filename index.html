@@ -2,28 +2,48 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Калькулятор электростанций</title>
+    <title>Продукт по проекту</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>Выбор электростанции</h1>
+<!-- Экран 1 -->
+<div id="intro">
+    <h1>Модель выбора электростанции</h1>
+    <p>
+        В данной модели используется формула:
+        <br><br>
+        E = (η × K) / C
+        <br><br>
+        η — КПД электростанции<br>
+        K — природные условия региона<br>
+        C — стоимость (CAPEX + OPEX)
+        <br><br>
+        Модель показывает, какая электростанция наиболее эффективна
+        в зависимости от региона.
+    </p>
+    <button onclick="start()">Далее</button>
+</div>
 
-<label>Выбери регион:</label>
-<select id="region">
-    <option value="usa">США</option>
-    <option value="russia">Россия</option>
-    <option value="europe">Европа</option>
-    <option value="asia">Азия</option>
-    <option value="africa">Африка</option>
-    <option value="south_america">Южная Америка</option>
-    <option value="north_america">Северная Америка</option>
-    <option value="australia">Австралия</option>
-</select>
+<!-- Экран 2 -->
+<div id="app" style="display:none;">
+    <h1>Выбор региона</h1>
 
-<button onclick="calculate()">Рассчитать</button>
+    <select id="region">
+        <option value="usa">США</option>
+        <option value="russia">Россия</option>
+        <option value="europe">Европа</option>
+        <option value="asia">Азия</option>
+        <option value="africa">Африка</option>
+        <option value="south_america">Южная Америка</option>
+        <option value="north_america">Северная Америка</option>
+        <option value="australia">Австралия</option>
+    </select>
 
-<h2 id="result"></h2>
+    <button onclick="calculate()">Рассчитать</button>
+
+    <div id="output"></div>
+</div>
 
 <script src="script.js"></script>
 
