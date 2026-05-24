@@ -1,8 +1,12 @@
+function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("app").style.display = "block";
+}
+
 function calculate() {
 
     const region = document.getElementById("region").value;
 
-    // КПД (из твоего проекта)
     const efficiency = {
         tes: 0.40,
         aes: 0.35,
@@ -10,7 +14,6 @@ function calculate() {
         vie: 0.20
     };
 
-    // Стоимость (рассчитанная)
     const cost = {
         tes: 1.5,
         aes: 2,
@@ -18,7 +21,6 @@ function calculate() {
         vie: 0.75
     };
 
-    // K природы по регионам
     const K = {
         usa: { tes: 0.7, aes: 0.8, ges: 0.7, vie: 0.8 },
         russia: { tes: 0.7, aes: 0.7, ges: 0.9, vie: 0.5 },
@@ -30,16 +32,43 @@ function calculate() {
         australia: { tes: 0.6, aes: 0.5, ges: 0.5, vie: 0.9 }
     };
 
+    const realUsage = {
+        australia: "На практике используется ВИЭ, так как мало рек, но много солнца и ветра.",
+        usa: "Используется энергомикс: ВИЭ + АЭС + ТЭС для стабильности.",
+        russia: "Основу составляют ГЭС и АЭС, но также используется ТЭС.",
+        europe: "Основной упор на ВИЭ, дополнительно используется АЭС.",
+        asia: "Используются все типы станций из-за разнообразных условий.",
+        africa: "Часто используются ВИЭ из-за солнечного климата.",
+        south_america: "Основной источник — ГЭС благодаря большому количеству рек.",
+        north_america: "Используется энергомикс: ГЭС, АЭС и ВИЭ.",
+    };
+
     let results = {};
 
     for (let type in efficiency) {
         results[type] = (efficiency[type] * K[region][type]) / cost[type];
     }
 
-    // находим лучший вариант
-    let best = Object.keys(results).reduce((a, b) => results[a] > results[b] ? a : b);
+    const names = {
+        tes: "ТЭС",
+        aes: "АЭС",
+        ges: "ГЭС",
+        vie: "ВИЭ"
+    };
 
-    document.getElementById("result").innerText =
-        "Лучший вариант: " + best.toUpperCase() +
-        " | Значение: " + results[best].toFixed(2);
+    // сортировка по эффективности
+    let sorted = Object.entries(results).sort((a, b) => b[1] - a[1]);
+
+    let output = "<h2>Результаты модели:</h2>";
+
+    sorted.forEach(item => {
+        output += `${names[item[0]]}: ${item[1].toFixed(2)} <br>`;
+    });
+
+    output += "<br><b>Лидер по модели: " + names[sorted[0][0]] + "</b><br>";
+
+    output += "<br><h3>Реальное применение:</h3>";
+    output += realUsage[region];
+
+    document.getElementById("output").innerHTML = output;
 }
